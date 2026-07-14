@@ -1,0 +1,44 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_browse_fragment"
+
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:background="#66000000"
+    >
+
+    <!--    android:name="com.example.zd_tv.MainFragment"-->
+    <!--    tools:deviceIds="tv"-->
+    <!--    tools:ignore="MergeRootFrame"-->
+
+    <WebView
+        android:id="@+id/web_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+<!--    <LinearLayout-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:orientation="vertical"-->
+<!--        android:layout_centerInParent="true">-->
+<!--        <EditText-->
+<!--            android:id="@+id/ed1"-->
+<!--            android:layout_width="100dp"-->
+<!--            android:layout_height="50dp"-->
+<!--            android:layout_centerInParent="true"-->
+<!--            android:hint="请输入"-->
+<!--            />-->
+
+<!--        <EditText-->
+<!--            android:id="@+id/ed2"-->
+<!--            android:layout_marginTop="20dp"-->
+<!--            android:layout_width="100dp"-->
+<!--            android:layout_height="50dp"-->
+<!--            android:layout_centerInParent="true"-->
+<!--            android:hint="请输入"-->
+<!--            />-->
+
+
+<!--    </LinearLayout>-->
+</RelativeLayout>
