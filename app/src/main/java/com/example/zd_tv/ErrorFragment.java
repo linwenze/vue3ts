@@ -22,7 +22,7 @@ public class ErrorFragment extends androidx.leanback.app.ErrorFragment {
     }
 
     void setErrorContent() {
-        setImageDrawable(ContextCompat.getDrawable(getActivity(), R.drawable.lb_ic_sad_cloud));
+        setImageDrawable(ContextCompat.getDrawable(getActivity(), R.drawable.movie));
         setMessage(getResources().getString(R.string.error_fragment_message));
         setDefaultBackground(TRANSLUCENT);
 

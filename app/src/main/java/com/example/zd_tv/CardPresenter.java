@@ -7,6 +7,7 @@ import androidx.leanback.widget.Presenter;
 import androidx.core.content.ContextCompat;
 
 import android.util.Log;
+import android.view.View;
 import android.view.ViewGroup;
 
 import com.bumptech.glide.Glide;
@@ -29,7 +30,10 @@ public class CardPresenter extends Presenter {
         // Both background colors should be set because the view"s background is temporarily visible
         // during animations.
         view.setBackgroundColor(color);
-        view.findViewById(R.id.info_field).setBackgroundColor(color);
+        View infoField = view.findViewById(androidx.leanback.R.id.info_field);
+        if (infoField != null) {
+            infoField.setBackgroundColor(color);
+        }
     }
 
     @Override

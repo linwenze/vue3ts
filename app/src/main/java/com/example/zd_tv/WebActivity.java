@@ -1,6 +1,7 @@
 package com.example.zd_tv;
 
 import android.app.Activity;
+import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -11,12 +12,15 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.EditText;
 
+import java.io.IOException;
 import java.net.URLDecoder;
 
 /*
  * Main Activity class that loads {@link MainFragment}.
  */
 public class WebActivity extends Activity {
+
+    private MediaPlayer mediaPlayer;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -35,7 +39,7 @@ public class WebActivity extends Activity {
 
 
         wvSettings.setAllowFileAccessFromFileURLs(true);
-        wvSettings.setAppCacheEnabled(true);
+        // setAppCacheEnabled removed in API 33+
         //webview会block页面加载。这是android 4.4以来google对安全机制的提升。
         wvSettings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         //初始化字体为正常大小
@@ -109,7 +113,70 @@ public class WebActivity extends Activity {
             public void backIndexPage(int obj) {
                 finish();
             }
+
+            // 播放MP3音频
+            @JavascriptInterface
+            public void playmp(String type, final String url) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            if (mediaPlayer != null) {
+                                mediaPlayer.release();
+                                mediaPlayer = null;
+                            }
+                            mediaPlayer = new MediaPlayer();
+                            mediaPlayer.setDataSource(url);
+                            mediaPlayer.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+                                @Override
+                                public void onPrepared(MediaPlayer mp) {
+                                    mp.start();
+                                }
+                            });
+                            mediaPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                                @Override
+                                public void onCompletion(MediaPlayer mp) {
+                                    mp.release();
+                                    mediaPlayer = null;
+                                }
+                            });
+                            mediaPlayer.prepareAsync();
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                });
+            }
+
+            // 停止播放MP3
+            @JavascriptInterface
+            public void stopmp() {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (mediaPlayer != null) {
+                            if (mediaPlayer.isPlaying()) {
+                                mediaPlayer.stop();
+                            }
+                            mediaPlayer.release();
+                            mediaPlayer = null;
+                        }
+                    }
+                });
+            }
         }, "android");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mediaPlayer != null) {
+            if (mediaPlayer.isPlaying()) {
+                mediaPlayer.stop();
+            }
+            mediaPlayer.release();
+            mediaPlayer = null;
+        }
     }
 
 
