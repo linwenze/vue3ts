@@ -2,10 +2,13 @@ package com.example.zd_tv;
 
 import android.app.Activity;
 import android.media.MediaPlayer;
+import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.SslErrorHandler;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -20,6 +23,7 @@ import java.net.URLDecoder;
  */
 public class WebActivity extends Activity {
 
+    private static final String TAG = "WebActivity";
     private MediaPlayer mediaPlayer;
 
     @Override
@@ -41,7 +45,9 @@ public class WebActivity extends Activity {
         wvSettings.setAllowFileAccessFromFileURLs(true);
         // setAppCacheEnabled removed in API 33+
         //webview会block页面加载。这是android 4.4以来google对安全机制的提升。
-        wvSettings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            wvSettings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        }
         //初始化字体为正常大小
         wvSettings.setTextSize(WebSettings.TextSize.NORMAL);
         wvSettings.setBlockNetworkImage(false); // 是否阻止网络图像
@@ -88,6 +94,19 @@ public class WebActivity extends Activity {
                 }
                 view.loadUrl(url);
                 return true;
+            }
+
+            // 处理SSL证书错误（测试环境证书可能不被旧电视WebView信任）
+            @Override
+            public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+                Log.w(TAG, "SSL Error: " + error.getPrimaryError());
+                handler.proceed();
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                Log.d(TAG, "Page loaded: " + url);
             }
         });
 
